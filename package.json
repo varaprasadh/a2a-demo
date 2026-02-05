@@ -1,0 +1,31 @@
+{
+  "name": "a2a-protocol-demo",
+  "version": "1.0.0",
+  "description": "A2A (Agent-to-Agent) Protocol demonstration with Gemini AI",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "client": "node src/client.js",
+    "example": "node src/client.js --example",
+    "agent:orchestrator": "node src/server-orchestrator.js",
+    "agent:code-expert": "node src/server-code-expert.js",
+    "agents": "concurrently -n expert,orchestrator -c blue,green \"npm run agent:code-expert\" \"npm run agent:orchestrator\"",
+    "demo": "node src/demo.js"
+  },
+  "keywords": [
+    "a2a",
+    "agent",
+    "protocol",
+    "gemini",
+    "ai"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "concurrently": "^9.2.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "uuid": "^13.0.0"
+  }
+}
