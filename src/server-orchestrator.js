@@ -28,11 +28,15 @@ const tasks = new Map();
 
 const PORT = process.env.ORCHESTRATOR_PORT || 3000;
 const CODE_EXPERT_URL = process.env.CODE_EXPERT_URL || 'http://localhost:3001';
+const WRITER_URL = process.env.WRITER_URL || 'http://localhost:3002';
 
 // Discover specialist agents on startup
 async function discoverSpecialists() {
   console.log('\n🔍 Discovering specialist agents...');
-  await agent.discoverAgent(CODE_EXPERT_URL);
+  await Promise.all([
+    agent.discoverAgent(CODE_EXPERT_URL),
+    agent.discoverAgent(WRITER_URL)
+  ]);
 }
 
 // Agent Card

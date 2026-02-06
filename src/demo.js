@@ -53,11 +53,12 @@ async function runDemo() {
 ╠════════════════════════════════════════════════════════════╣
 ║  This demo shows agent-to-agent communication:             ║
 ║                                                            ║
-║  [You] → [Orchestrator:3000] → [Code Expert:3001]          ║
+║                    ┌──► [Code Expert:3001] 💻              ║
+║  [You] ──► [Orchestrator:3000]                             ║
+║                    └──► [Writer:3002] ✍️                    ║
 ║                                                            ║
-║  The Orchestrator analyzes your request and decides        ║
-║  whether to handle it directly or delegate to a            ║
-║  specialist agent using the A2A protocol.                  ║
+║  The Orchestrator analyzes your request and delegates      ║
+║  to the appropriate specialist using A2A protocol.         ║
 ╚════════════════════════════════════════════════════════════╝
   `);
 
@@ -80,8 +81,9 @@ async function runDemo() {
   // Example queries
   const examples = [
     { type: 'coding', query: 'Write a JavaScript function to reverse a string' },
+    { type: 'writing', query: 'Write a README for a todo app project' },
+    { type: 'writing', query: 'Summarize what the A2A protocol is in 3 sentences' },
     { type: 'general', query: 'What is the capital of France?' },
-    { type: 'coding', query: 'Explain how closures work in JavaScript' },
   ];
 
   console.log('📋 Example queries to try:');
@@ -97,7 +99,7 @@ async function runDemo() {
   });
 
   console.log('💬 Chat with the multi-agent system (type "exit" to quit)\n');
-  console.log('   Try a coding question to see A2A delegation in action!\n');
+  console.log('   Try coding or writing questions to see A2A delegation!\n');
 
   const prompt = () => {
     rl.question('You: ', async (input) => {
